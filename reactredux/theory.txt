@@ -1,0 +1,115 @@
+2 Types of folder structure
+
+1.
+src/
+    /components (no components folder)
+    /features
+        /Burger
+            BurgerSlice.jsx
+            BurgerBox.jsx
+        /Pizza
+            PizzaSlice.jsx
+            PizzaBox.jsx
+    /store.jsx
+    /App.jsx
+    /main.jsx
+
+2.
+src/
+    /components
+        /redux
+            /pizza
+                PizzaActions.js (jsx)
+                PizzaTypes.js (jsx)
+                PizzaReducers.js (jsx)
+            /burger
+                BurgerActions.js (jsx)
+                BurgerTypes.js (jsx)
+                BurgerReducers.js (jsx)
+            store.js (jsx)
+        PizzaBox.jsx (js)
+        BurgerBox.jsx (js)
+    /App.jsx
+    /main.jsx
+
+Solution to dispatch action?
+Action will be reaching to Store
+And reducer will pick up the Action
+Accordingly, update the state
+
+mapStateToProps()
+mapDispatchToProps()
+
+<Provider store = {store}><App /></Provider>, 
+connect function from react-redux
+
+React-Redux with Hooks
+React hooks are introduced in year 2019 - which will basically gives functional components the ability to use local component state, execute side effects and more.
+React version 16.8, hooks have been added
+
+What are Hooks?
+Hooks allow functio components to have access to state and other React features.
+Hooks allow us to "hook" into React features such as state and lifecycle methods.
+
+There are 3 rules for hooks
+- Hooks can only be called inside React function components.
+- Hooks can only be called at the top level of a component.
+- Hooks cannot be conditional.
+
+❌ We don't have to use mapStateToProps() and mapDispatchToProps()
+✅ We can use useSelector() and useDispatch() hooks instead
+import {useSelector, useDispatch} from 'react-redux';
+
+Steps to use Redux devtools
+- Install Redux Devtools extension in chrome
+- open https://github.com/zalmoxisus/redux-devtools-extension git repo and under 1.3 Use redux-devtools-extension package from npm in README.md 
+  copy npm install --save redux-devtools-extension
+- install using that command in your project (Iam getting error when installing, unable to install it because of "redux": "^5.0.1" version)
+- use npm install --save redux-devtools-extension --legacy-peer-deps
+
+// store.js
+import {composeWithDevTools} from 'redux-devtools-extension';
+
+const store = createStore(rootReducer, composeWithDevTools(applyMiddleware(logger)));
+
+Go to website
+- click the extension but it will open in small window and close if you click outside
+- right click on web page and Redux Devtools > Open in a window
+- Ctrl + Shift + I (open inspector) and go to Redux tab
+
+Interacting with Redux Devtools
+Select state
+- Click order pizza (or) order burger button and observe the state in different actions
+- click play button to see all actions play in order and observe changes in UI
+- click >_ (dispatcher) button in bottom right, type: 'ORDER_PIZZA' and click dispatch button
+- click < and > to go forward and backward in state change (actions)
+
+Let's perform async actions in Redux React
+Use Asynchronous API call to fetch data from an end point(API) and use that data in your application
+Example: Fake Store API
+
+Structure of State?
+state = {
+    loading: false,
+    products: [],
+    error: false
+}
+loading: Display loading spinner in Component.
+products: List of products name.
+error: Display error message to user.
+
+Actions:
+FETCH_REQUEST: Fetch list of products name
+FETCH_SUCCESS: Successfully data is fetched.
+FETCH_ERROR: Error while fetching data.
+
+Reducers:
+case: FETCH_REQUEST
+    loading = true
+case: FETCH_SUCCESS
+    loading = false
+    products = data (from API)
+case: FETCH_ERROR
+    loading = false
+    error = true
+    

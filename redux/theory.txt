@@ -1,0 +1,125 @@
+useReducer() is an alternative way of setting and managin state.
+
+Syntax:
+const [state, dispatch] = useReducer(reducer, initialState);
+
+Mechanism of useReducer();
+Event Handler ---> Action creator? ---> Dispatch(action {type, payload}) ---> Reducer(currentState, action) ---> NextState ---> Re-render component
+
+Mechanism of Redux:
+Event Handler ---> Action creator(optional) ---> Dispatch(action {type, payload}) ---> Store[currentState, reducer1, reducer2, reducer3, ...] Reducer(currentState, action) ---> currentState gets updated in Store ---> Re-render components which are subscribed to that state 
+One reducer per feature in Store
+Action creators automate the process of writing actions
+
+Middleware: 
+Used to extend the functionality of Redux. It is the suggested way to extend Redux with custom functionality.
+
+Where to make an Asynchronous API call in Redux?
+Reducers are pure functions. No asynchronous operations.
+A Redux store doesn't know anything about performing asynchronous logic like this. It only knows how to synchronously dispatch actions to update the state.
+
+Solution 1:
+Fetch the Data inside the component and then dispatch an action to the store with that received data.
+We can write asynchronous operations inside the component and then dispatch.
+But fetching API data inside components is not ideal. Why because we should keep our components clean and we should not write entire asynchronous logic inside components.
+
+IMPORTANT
+Our entire data fetching has to be encapsulated in one place. It should not be spread throughout our application.
+
+❌ Not in the store
+❌ Not in the components
+Where do we perform asynchronous actions?
+Solution: Middleware
+Middleware is a function that sits between dispatching the action and the store.
+Component ---> Dispatch ---> MIddleware ---> Store
+This allows us to run the code after dispatching, but before reaching the reducer in the store.
+Usually, after we dispatch, the action.immediately reaches the reducer, and the state is updated.
+But with a Middleware, we can do something with the action before that action actually gets into the reducer.
+✅ Perfect place for our asynchronous code.
+✅ API calls, timers, and logging into the console.
+✅ Crash reporting.
+✅ Pausing and cancelling the action.
+✅ Perfect place for side effects.
+
+How Asynchronous Actions will be working in Redux?
+synchronous action:
+Dispatch(action) ---> State updated ---> Component re-render
+
+Use Asynchronous API call to fetch data from an end point(API) and use that data in your application
+Example: Fake Store API
+
+Structure of State?
+state = {
+    loading: false,
+    products: [],
+    error: false
+}
+loading: Display loading spinner in Component.
+products: List of products name.
+error: Display error message to user.
+
+Structure of Action?
+Action types::
+FETCH_REQUEST: Fetch list of products name
+FETCH_SUCCESS: Successfully data is fetched.
+FETCH_ERROR: Error while fetching data.
+
+Structure of Reducer?
+case: FETCH_REQUEST
+    loading = true
+case: FETCH_SUCCESS
+    loading = false
+    products = data (from API)
+case: FETCH_ERROR
+    loading = false
+    error = true
+
+One of the most popular middleware for performing asynchronous operations is redux-thunk.
+Thunk allows Redux to wait before dispatch fetch data inside the store. We have to use thunk in order to defer (postpone) dispatching into the future.
+
+Install 2 packages to perform asynchronous operations
+1. axios
+2. redux-thunk
+
+immer library is used to directly mutate the state instead of creating a copy of state in reducer.
+redux-toolkit uses immer library under the hood.
+
+In redux:
+Whenever we dispatch an action both reducers will receive that action, but one of them will act on that action while the other reducer ignores it. Both reducers will act on that action if specified.
+
+In redux-toolkit:
+We are not having the same process and that's why we use the concept of extraReducers in redux-toolkit.
+
+Redux toolkit
+Which has a set of utilities, that makes working with Redux much easier and reducing lot of boilerplate code.
+Disadvantages of Redux
+1. Redux requires too much boiler plate code
+2. Lot of other packages have to be installed
+3. Configuring Redux in an app seems very complicated as a beginner
+4. In addition to Redux, lot of other packages has to be installed to get Redux to do something useful.
+
+Why Redux toolkit is preferred over traditional redux
+1. Simplified Configuration 
+    includes helper functions like configureStore() which will automatically setup the store with defaults and has middleware + devtool setup
+2. Built-in best practices
+3. Less boilerplate with createSlice() method
+    createSlice() combines Action Creators, Constants, Reducers
+4. Built-in Middleware for Asynchronous Logic
+    createAsyncThunk() which is going to simplify handling Async Actions, making coding easier to read and write while managing loading states and error handling.
+5. Immer for immutability
+    Uses Immer under the hood. You can write mutating code in Redux toolkit
+6. Enhanced Performance
+    It has Performance optimization out of the box
+    Have less issues with larger or complex state management as your app grows
+- Easier to read and maintain
+- By reducing set of Complexity
+- Improving Readability
+- Following best practices
+
+Redux toolkit
+It is a library for efficient redux development.
+It is a toolset that makes it easier to use Redux for managing state in JavaScript applications.
+It simplifies complex tasks, reduces repetitive code, and includes helpful features for setting up and using Redux quickly and efficiently.
+It's an all-in-one solution to make Redux faster to code and write less error-free code.
+Redux toolkit is the modern way of writing Redux code, and it's advised by the Redux team to now prefer Redux toolkit over classic Redux.
+That's because Redux toolkit is an opinionated approach that forces everyone to use best practices that the community has learned over the years.
